@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkillBridge | Dashboard</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<script>if(localStorage.getItem("dark")==="true"){document.body.classList.add("dark");}</script>
+
+<header class="glass">
+<h1>SkillBridge</h1>
+<nav class="site-nav">
+<a href="index.html">Home</a>
+<a href="jobs.html">Jobs</a>
+<a href="dashboard.html" class="active">Dashboard</a>
+<a href="premium.html">Premium</a>
+<a href="about.html">About</a>
+</nav>
+<button type="button" class="toggle" onclick="toggleDarkMode()" aria-label="Toggle dark mode">🌙</button>
+</header>
+
+<main class="page-shell section-flow">
+<header class="dashboard-head">
+<p class="eyebrow">Your workspace</p>
+<div class="dashboard-title-row">
+  <h2 class="dashboard-title">Build momentum from one place</h2>
+  <span id="adminBadge" class="admin-badge" style="display:none;">ADMIN</span>
+</div>
+<p class="dashboard-sub">A clean dashboard for active work: applications and profile updates in one view.</p>
+</header>
+<div id="adminNotice" class="admin-notice" style="display:none;">Admin access enabled — you can manage jobs, review CVs, and schedule interviews.</div>
+
+<div class="dashboard-grid">
+<section class="dash-card dash-upload">
+<h2 class="dash-card-title">Upload your CV</h2>
+<p class="dash-card-text">Keep your profile fresh with a quick upload.</p>
+<div class="dash-upload-field">
+<input type="file" id="cvFile" class="dash-file-input" aria-label="Choose CV or resume file">
+</div>
+<button type="button" class="btn btn-airtm" onclick="uploadCV()">Upload</button>
+<button type="button" class="btn btn-outline btn-small" onclick="saveAndNext()">Save and next</button>
+<p id="status" class="dash-status" role="status"></p>
+<div id="cvMetadata" class="dash-meta"></div>
+</section>
+
+<section class="dash-card dash-history">
+<h2 class="dash-card-title">Recent activity</h2>
+<p class="dash-card-text">Your latest saved interactions are shown here.</p>
+<div id="interactionHistory" class="dash-history-list"></div>
+</section>
+</div>
+<section id="adminPanel" class="dash-card dash-admin" style="display:none;">
+<h2 class="dash-card-title">Admin workspace</h2>
+<p class="dash-card-text">Only visible to administrators. Add jobs, review CVs, and schedule interviews from here.</p>
+<div class="admin-section">
+  <h3>Add new job</h3>
+  <input id="adminJobTitle" placeholder="Job title">
+  <input id="adminJobLocation" placeholder="Location">
+  <textarea id="adminJobDescription" placeholder="Description"></textarea>
+  <button type="button" class="btn btn-airtm" onclick="createJob()">Add job</button>
+</div>
+<div class="admin-section">
+  <h3>Review uploaded CVs</h3>
+  <div id="adminCVList"></div>
+</div>
+<div class="admin-section">
+  <h3>Schedule interview</h3>
+  <input id="adminInterviewUser" placeholder="User ID">
+  <input id="adminInterviewJob" placeholder="Job ID">
+  <input id="adminInterviewTime" type="datetime-local">
+  <textarea id="adminInterviewNotes" placeholder="Notes (optional)"></textarea>
+  <button type="button" class="btn btn-airtm" onclick="scheduleInterview()">Schedule Interview</button>
+</div>
+<div class="admin-section">
+  <h3>Upcoming interviews</h3>
+  <div id="adminInterviewList"></div>
+</div>
+</section>
+</main>
+
+<footer class="site-footer section-flow">
+  <div class="footer-inner">
+    <p class="footer-brand">© 2026 | MussyTech | All rights reserved®</p>
+  </div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>

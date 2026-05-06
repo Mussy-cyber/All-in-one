@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkillBridge | Login</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<script>if(localStorage.getItem("dark")==="true"){document.body.classList.add("dark");}</script>
+
+<header class="glass">
+<h1>SkillBridge</h1>
+<nav class="site-nav">
+<a href="index.html">Home</a>
+<a href="jobs.html">Jobs</a>
+<a href="dashboard.html">Dashboard</a>
+<a href="premium.html">Premium</a>
+<a href="about.html">About</a>
+</nav>
+<button type="button" class="toggle" onclick="toggleDarkMode()" aria-label="Toggle dark mode">🌙</button>
+</header>
+
+<section class="page-shell section-flow center">
+<p class="eyebrow">Welcome Back</p>
+<p class="prose page-intro">Sign in to pick up where you left off—applications, learning streaks, and payout preferences stay tied to this account.</p>
+<div class="form">
+<h2>Sign In to SkillBridge</h2>
+<input id="email" placeholder="Email">
+<input id="password" type="password" placeholder="Password">
+<button type="button" class="btn btn-primary" onclick="loginUser()">Log in</button>
+<p class="form-note">New here? <a href="register.html">Create an account</a></p>
+</div>
+</section>
+
+<footer class="site-footer section-flow">
+  <div class="footer-inner">
+    <p class="footer-brand">© 2026 | MussyTech ® | All rights reserved</p>
+  </div>
+</footer>
+<script src="js/main.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

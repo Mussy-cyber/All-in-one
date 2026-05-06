@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkillBridge | Premium</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<script>if(localStorage.getItem("dark")==="true"){document.body.classList.add("dark");}</script>
+
+<header class="glass">
+<h1>SkillBridge</h1>
+<nav class="site-nav">
+<a href="index.html">Home</a>
+<a href="jobs.html">Jobs</a>
+<a href="dashboard.html">Dashboard</a>
+<a href="premium.html" class="active">Premium</a>
+<a href="about.html">About</a>
+</nav>
+<button type="button" class="toggle" onclick="toggleDarkMode()" aria-label="Toggle dark mode">🌙</button>
+</header>
+
+<section class="page-shell premium-page section-flow">
+<p class="eyebrow">Premium services</p>
+<h2 class="center section-heading">SkillBridge Premium</h2>
+<p class="prose center-block">Premium is for members who want the same calm SkillBridge experience—only with more room to compete for verified roles, show structured progress, and move earnings without bottlenecks.</p>
+<p class="prose center-block">Below, we grouped benefits into three stories instead of a long checklist. If something matters to you that we did not name, it probably still sits inside one of these lanes.</p>
+
+<h3 class="premium-section-title center" id="includes">What you unlock</h3>
+
+<div class="premium-stories">
+<article class="card premium-story">
+<h4 class="premium-story-title">Find work that actually fits</h4>
+<p class="prose">Verified listings surface earlier for Premium members, and you can send more thoughtful applications each week without hitting arbitrary caps. When employers search SkillBridge, your profile can rank with clearer trust signals—so the story you tell with your skills matches how you appear in results.</p>
+<p class="prose">You also get application and pipeline insights: fewer spreadsheets, fewer guesses about what is working.</p>
+</article>
+<article class="card premium-story">
+<h4 class="premium-story-title">Learn with a visible arc</h4>
+<p class="prose">Full skill paths stay unlocked, with milestones you can point to in client conversations. Progress is not vanity—it is evidence that you are building toward something employers can understand.</p>
+<p class="prose">That continuity matters when you move between gigs, time zones, or languages; your bridge stays one profile, one narrative.</p>
+</article>
+<article class="card premium-story">
+<h4 class="premium-story-title">Get paid with less friction</h4>
+<p class="prose">Withdrawals get priority handling and, where we can reduce platform fees, Premium shares those savings back with you. Your badge and richer portfolio slots reinforce trust on both sides of a contract.</p>
+<p class="prose">If something breaks—a payout question, a dispute, an edge case—priority support means you are not waiting at the back of the queue.</p>
+</article>
+</div>
+
+<h3 class="premium-section-title center">Membership</h3>
+<div class="premium-summary card premium-summary-wide">
+<div class="premium-summary-row">
+<span class="premium-plan-name">SkillBridge Premium</span>
+<span class="premium-price" id="premium-price">$19<span class="period">/mo</span></span>
+</div>
+<p class="premium-summary-tagline">Billed monthly. Cancel anytime. Everything in the three stories above is included.</p>
+<p class="prose">At this tier we assume you are treating SkillBridge as part of your livelihood—not a side tab you visit once a month. The price stays predictable so you can plan around it.</p>
+<p class="prose">If you are not sure yet, stay on the free plan until your pipeline proves you need the extra lift. Premium will still be here when the timing feels right.</p>
+</div>
+
+<h3 class="premium-section-title center">Pay securely</h3>
+<p class="prose center-block pay-intro">Pick the option your accounting setup already trusts: cards or bank transfer, and save the details for future Premium payments.</p>
+
+<fieldset class="pay-fieldset">
+<legend class="pay-legend">Payment method</legend>
+<div class="pay-methods">
+<label class="pay-option">
+<input type="radio" name="payment_method" value="card" checked>
+<span class="pay-option-inner">
+<span class="pay-option-title">Card</span>
+<span class="pay-option-desc">Save card details securely for future Premium billing.</span>
+</span>
+</label>
+<label class="pay-option">
+<input type="radio" name="payment_method" value="bank">
+<span class="pay-option-inner">
+<span class="pay-option-title">Bank transfer</span>
+<span class="pay-option-desc">Save your bank details for future withdrawals and payments.</span>
+</span>
+</label>
+</div>
+</fieldset>
+
+<div id="card-details-panel" class="bank-details card">
+<h3 class="bank-details-title">Card payment details</h3>
+<p class="bank-details-intro">Enter the card you want to save for future Premium payments.</p>
+<div class="bank-details-grid">
+<label><span>Cardholder name</span><input id="cardName" type="text" placeholder="Name on card"></label>
+<label><span>Card number</span><input id="cardNumber" type="text" placeholder="1234 5678 9012 3456"></label>
+<label><span>Expiry date</span><input id="cardExpiry" type="text" placeholder="MM/YY"></label>
+<label><span>CVC</span><input id="cardCvc" type="text" placeholder="123"></label>
+</div>
+</div>
+
+<div id="bank-details-panel" class="bank-details card" hidden>
+<h3 class="bank-details-title">Bank transfer details</h3>
+<p class="bank-details-intro">Save the bank details you want to use for future premium payments.</p>
+<div class="bank-details-grid">
+<label><span>Account name</span><input id="bankAccountName" type="text" placeholder="Account holder name"></label>
+<label><span>Bank name</span><input id="bankName" type="text" placeholder="Your bank name"></label>
+<label><span>Account number</span><input id="bankAccountNumber" type="text" placeholder="123456789"></label>
+<label><span>Routing / SWIFT</span><input id="bankRouting" type="text" placeholder="Routing number or SWIFT"></label>
+<label><span>Payment reference</span><input id="bankReference" type="text" placeholder="SB-PREMIUM-YOUR-EMAIL"></label>
+</div>
+</div>
+
+<p class="pay-config-hint" id="payment-status" hidden></p>
+
+<div class="premium-actions">
+<button type="button" class="btn btn-primary" id="pay-continue">Save payment method</button>
+<a href="dashboard.html" class="btn btn-outline">Back to dashboard</a>
+</div>
+</section>
+
+<footer class="site-footer section-flow">
+  <div class="footer-inner">
+    <p class="footer-brand">© 2026 | MussyTech | All rights reserved®</p>
+  </div>
+</footer>
+<script src="js/main.js"></script>
+<script src="js/premium.js"></script>
+</body>
+</html>
